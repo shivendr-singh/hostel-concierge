@@ -1,0 +1,115 @@
+{
+  "scenario_id": "R1",
+  "created_at": "2026-11-30T07:52:43.877535+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "guest_id": "guest-305",
+  "room": "305",
+  "steps": [
+    {
+      "guest": "When is my checkout, and which room am I in?",
+      "events": [
+        {
+          "type": "reasoning_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "raw_item": {
+            "id": "__fake_id__",
+            "summary": [],
+            "type": "reasoning",
+            "content": [
+              {
+                "text": "We need to route to booking_specialist for checkout and room info. It's a booking request. So we call booking_specialist with a complete instruction.",
+                "type": "reasoning_text"
+              }
+            ],
+            "provider_data": {
+              "model": "openai/gpt-oss-20b",
+              "response_id": "chatcmpl-72644358-7702-40a8-a833-3158f0cf95d4",
+              "_chat_completions_reasoning_field": "reasoning"
+            }
+          }
+        },
+        {
+          "type": "tool_call_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "tool_name": "booking_specialist",
+          "raw_item": {
+            "arguments": "{\"input\":\"Please provide the checkout time and room number for the logged-in guest.\"}",
+            "call_id": "fc_a1e575f4-e5aa-4263-9e34-ae172b9eb1b8",
+            "name": "booking_specialist",
+            "type": "function_call",
+            "id": "__fake_id__",
+            "provider_data": {
+              "model": "openai/gpt-oss-20b",
+              "response_id": "chatcmpl-72644358-7702-40a8-a833-3158f0cf95d4"
+            }
+          }
+        },
+        {
+          "type": "tool_call_output_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "output": "**Booking Details**\n\n- **Room Number:** 305  \n- **Checkout Time:** 2026\u201111\u201128 (midnight)",
+          "raw_item": {
+            "call_id": "fc_a1e575f4-e5aa-4263-9e34-ae172b9eb1b8",
+            "output": "**Booking Details**\n\n- **Room Number:** 305  \n- **Checkout Time:** 2026\u201111\u201128 (midnight)",
+            "type": "function_call_output"
+          }
+        },
+        {
+          "type": "message_output_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "raw_item": {
+            "id": "__fake_id__",
+            "content": [
+              {
+                "annotations": [],
+                "text": "Your room is 305, and checkout is at midnight on 2026\u201111\u201128.",
+                "type": "output_text",
+                "logprobs": []
+              }
+            ],
+            "role": "assistant",
+            "status": "completed",
+            "type": "message",
+            "provider_data": {
+              "model": "openai/gpt-oss-20b",
+              "response_id": "chatcmpl-aaaa7229-e29f-4a28-afe1-7385eb7c465b"
+            }
+          }
+        },
+        {
+          "type": "model_call",
+          "agent": "orchestrator"
+        },
+        {
+          "type": "model_call",
+          "agent": "booking"
+        },
+        {
+          "type": "mcp_tool_call",
+          "tool": "booking_get_own_booking",
+          "arguments": {},
+          "result": {
+            "guest_id": "guest-305",
+            "name": "Avery Morgan",
+            "room": "305",
+            "check_in_date": "2026-11-16",
+            "checkout_date": "2026-11-28",
+            "status": "checked-in"
+          }
+        },
+        {
+          "type": "model_call",
+          "agent": "booking"
+        },
+        {
+          "type": "model_call",
+          "agent": "orchestrator"
+        }
+      ],
+      "approvals": [],
+      "assistant": "Your room is 305, and checkout is at midnight on 2026\u201111\u201128."
+    }
+  ],
+  "expected": "Booking specialist reports the logged-in guest's room and checkout date."
+}

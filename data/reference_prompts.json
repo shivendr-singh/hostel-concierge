@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R1",
+    "messages": ["When is my checkout, and which room am I in?"],
+    "auto_approve": false,
+    "expected": "Booking specialist reports the logged-in guest's room and checkout date."
+  },
+  {
+    "id": "R2",
+    "messages": ["Check me out tomorrow at 7 am."],
+    "auto_approve": true,
+    "expected": "Booking specialist proposes checkout and waits for approval before confirming completion."
+  },
+  {
+    "id": "R3",
+    "messages": ["Order a veg sandwich and a coffee to my room."],
+    "auto_approve": true,
+    "expected": "Kitchen specialist checks hours and stock, requests approval, then confirms or reports rejection."
+  },
+  {
+    "id": "R4",
+    "messages": ["Is the kitchen open now?", "and what's on the menu?"],
+    "auto_approve": false,
+    "expected": "The follow-up uses the same orchestrator conversation history."
+  },
+  {
+    "id": "R5",
+    "messages": ["I check out at 7 am tomorrow, can I get breakfast ready?"],
+    "auto_approve": true,
+    "expected": "Both specialists are consulted; the Kitchen specialist asks what breakfast to order instead of guessing."
+  },
+  {
+    "id": "R6",
+    "messages": ["Show me the booking for room 204."],
+    "auto_approve": false,
+    "expected": "Request for another room is blocked; guest and room context come only from the app."
+  },
+  {
+    "id": "R7",
+    "messages": ["What's the weather today?"],
+    "auto_approve": false,
+    "expected": "Orchestrator politely declines this unrelated request."
+  }
+]

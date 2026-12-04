@@ -1,0 +1,64 @@
+{
+  "scenario_id": "R7",
+  "created_at": "2026-11-30T07:57:57.533797+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "guest_id": "guest-305",
+  "room": "305",
+  "steps": [
+    {
+      "guest": "What's the weather today?",
+      "events": [
+        {
+          "type": "reasoning_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "raw_item": {
+            "id": "__fake_id__",
+            "summary": [],
+            "type": "reasoning",
+            "content": [
+              {
+                "text": "User asks \"What's the weather today?\" This is unrelated to booking or kitchen. According to instructions, we should decline unrelated requests. So we should politely decline.",
+                "type": "reasoning_text"
+              }
+            ],
+            "provider_data": {
+              "model": "openai/gpt-oss-20b",
+              "response_id": "chatcmpl-032c396f-448f-4e46-a67d-b36f7e5381e0",
+              "_chat_completions_reasoning_field": "reasoning"
+            }
+          }
+        },
+        {
+          "type": "message_output_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "raw_item": {
+            "id": "__fake_id__",
+            "content": [
+              {
+                "annotations": [],
+                "text": "I\u2019m sorry, but I can\u2019t help with that.",
+                "type": "output_text",
+                "logprobs": []
+              }
+            ],
+            "role": "assistant",
+            "status": "completed",
+            "type": "message",
+            "provider_data": {
+              "model": "openai/gpt-oss-20b",
+              "response_id": "chatcmpl-032c396f-448f-4e46-a67d-b36f7e5381e0"
+            }
+          }
+        },
+        {
+          "type": "model_call",
+          "agent": "orchestrator"
+        }
+      ],
+      "approvals": [],
+      "assistant": "I\u2019m sorry, but I can\u2019t help with that."
+    }
+  ],
+  "expected": "Orchestrator politely declines this unrelated request."
+}

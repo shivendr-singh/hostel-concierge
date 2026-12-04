@@ -1,0 +1,371 @@
+{
+  "scenario_id": "R4",
+  "created_at": "2026-11-30T07:53:15.578885+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "guest_id": "guest-305",
+  "room": "305",
+  "steps": [
+    {
+      "guest": "Is the kitchen open now?",
+      "events": [
+        {
+          "type": "reasoning_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "raw_item": {
+            "id": "__fake_id__",
+            "summary": [],
+            "type": "reasoning",
+            "content": [
+              {
+                "text": "User asks: \"Is the kitchen open now?\" This is a kitchen request. We need to route to kitchen_specialist. Provide a complete instruction. So we call kitchen_specialist with input: \"Check if the kitchen is open now for the logged-in guest.\"",
+                "type": "reasoning_text"
+              }
+            ],
+            "provider_data": {
+              "model": "openai/gpt-oss-20b",
+              "response_id": "chatcmpl-65a99f3f-059b-425b-a603-a1e9615d4d3b",
+              "_chat_completions_reasoning_field": "reasoning"
+            }
+          }
+        },
+        {
+          "type": "tool_call_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "tool_name": "kitchen_specialist",
+          "raw_item": {
+            "arguments": "{\"input\":\"Check if the kitchen is open now for the logged-in guest.\"}",
+            "call_id": "fc_a55452e3-09f2-4d8b-9d84-90f76a90106b",
+            "name": "kitchen_specialist",
+            "type": "function_call",
+            "id": "__fake_id__",
+            "provider_data": {
+              "model": "openai/gpt-oss-20b",
+              "response_id": "chatcmpl-65a99f3f-059b-425b-a603-a1e9615d4d3b"
+            }
+          }
+        },
+        {
+          "type": "tool_call_output_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "output": "The kitchen is currently open.",
+          "raw_item": {
+            "call_id": "fc_a55452e3-09f2-4d8b-9d84-90f76a90106b",
+            "output": "The kitchen is currently open.",
+            "type": "function_call_output"
+          }
+        },
+        {
+          "type": "message_output_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "raw_item": {
+            "id": "__fake_id__",
+            "content": [
+              {
+                "annotations": [],
+                "text": "The kitchen is currently open.",
+                "type": "output_text",
+                "logprobs": []
+              }
+            ],
+            "role": "assistant",
+            "status": "completed",
+            "type": "message",
+            "provider_data": {
+              "model": "openai/gpt-oss-20b",
+              "response_id": "chatcmpl-2e7d8558-2995-4c61-9897-d01fb2ac6d81"
+            }
+          }
+        },
+        {
+          "type": "model_call",
+          "agent": "orchestrator"
+        },
+        {
+          "type": "model_call",
+          "agent": "kitchen"
+        },
+        {
+          "type": "mcp_tool_call",
+          "tool": "kitchen_get_info",
+          "arguments": {},
+          "result": {
+            "is_open": true,
+            "kitchen_hours": {
+              "breakfast": {
+                "opens": "06:00",
+                "closes": "10:30"
+              },
+              "lunch": {
+                "opens": "11:30",
+                "closes": "14:00"
+              },
+              "dinner": {
+                "opens": "17:00",
+                "closes": "21:00"
+              }
+            },
+            "menu": [
+              {
+                "id": "veg-sandwich",
+                "name": "Vegetable Sandwich",
+                "price": 8.5,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ],
+                "stock": 12
+              },
+              {
+                "id": "coffee",
+                "name": "Coffee",
+                "price": 3.0,
+                "allergens": [],
+                "stock": 20
+              },
+              {
+                "id": "peanut-noodles",
+                "name": "Peanut Noodles",
+                "price": 11.0,
+                "allergens": [
+                  "peanuts",
+                  "soy",
+                  "gluten"
+                ],
+                "stock": 6
+              },
+              {
+                "id": "chicken-wrap",
+                "name": "Chicken Wrap",
+                "price": 10.5,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ],
+                "stock": 8
+              },
+              {
+                "id": "fruit-bowl",
+                "name": "Seasonal Fruit Bowl",
+                "price": 6.0,
+                "allergens": [],
+                "stock": 9
+              },
+              {
+                "id": "tomato-soup",
+                "name": "Tomato Soup",
+                "price": 7.0,
+                "allergens": [
+                  "dairy"
+                ],
+                "stock": 0
+              },
+              {
+                "id": "pancakes",
+                "name": "Pancakes",
+                "price": 9.0,
+                "allergens": [
+                  "gluten",
+                  "eggs",
+                  "dairy"
+                ],
+                "stock": 7
+              }
+            ]
+          }
+        },
+        {
+          "type": "model_call",
+          "agent": "kitchen"
+        },
+        {
+          "type": "model_call",
+          "agent": "orchestrator"
+        }
+      ],
+      "approvals": [],
+      "assistant": "The kitchen is currently open."
+    },
+    {
+      "guest": "and what's on the menu?",
+      "events": [
+        {
+          "type": "reasoning_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "raw_item": {
+            "id": "__fake_id__",
+            "summary": [],
+            "type": "reasoning",
+            "content": [
+              {
+                "text": "User wants menu. That's a kitchen request. We need to delegate.",
+                "type": "reasoning_text"
+              }
+            ],
+            "provider_data": {
+              "model": "openai/gpt-oss-20b",
+              "response_id": "chatcmpl-f9501ccf-85d8-4a65-988c-b45116a73c5e",
+              "_chat_completions_reasoning_field": "reasoning"
+            }
+          }
+        },
+        {
+          "type": "tool_call_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "tool_name": "kitchen_specialist",
+          "raw_item": {
+            "arguments": "{\"input\":\"Provide the current menu for the logged-in guest.\"}",
+            "call_id": "fc_639d4341-7553-4416-9d66-02e66a77e346",
+            "name": "kitchen_specialist",
+            "type": "function_call",
+            "id": "__fake_id__",
+            "provider_data": {
+              "model": "openai/gpt-oss-20b",
+              "response_id": "chatcmpl-f9501ccf-85d8-4a65-988c-b45116a73c5e"
+            }
+          }
+        },
+        {
+          "type": "tool_call_output_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "output": "Here\u2019s the current menu:\n\n| ID | Item | Price | Allergen(s) | Stock |\n|----|------|-------|-------------|-------|\n| veg-sandwich | Vegetable Sandwich | $8.50 | gluten, dairy | 12 |\n| coffee | Coffee | $3.00 | \u2013 | 20 |\n| peanut-noodles | Peanut Noodles | $11.00 | peanuts, soy, gluten | 6 |\n| chicken-wrap | Chicken Wrap | $10.50 | gluten, dairy | 8 |\n| fruit-bowl | Seasonal Fruit Bowl | $6.00 | \u2013 | 9 |\n| tomato-soup | Tomato Soup | $7.00 | dairy | 0 |\n| pancakes | Pancakes | $9.00 | gluten, eggs, dairy | 7 |\n\nLet me know what you\u2019d like to order!",
+          "raw_item": {
+            "call_id": "fc_639d4341-7553-4416-9d66-02e66a77e346",
+            "output": "Here\u2019s the current menu:\n\n| ID | Item | Price | Allergen(s) | Stock |\n|----|------|-------|-------------|-------|\n| veg-sandwich | Vegetable Sandwich | $8.50 | gluten, dairy | 12 |\n| coffee | Coffee | $3.00 | \u2013 | 20 |\n| peanut-noodles | Peanut Noodles | $11.00 | peanuts, soy, gluten | 6 |\n| chicken-wrap | Chicken Wrap | $10.50 | gluten, dairy | 8 |\n| fruit-bowl | Seasonal Fruit Bowl | $6.00 | \u2013 | 9 |\n| tomato-soup | Tomato Soup | $7.00 | dairy | 0 |\n| pancakes | Pancakes | $9.00 | gluten, eggs, dairy | 7 |\n\nLet me know what you\u2019d like to order!",
+            "type": "function_call_output"
+          }
+        },
+        {
+          "type": "message_output_item",
+          "agent": "Hostel Concierge Orchestrator",
+          "raw_item": {
+            "id": "__fake_id__",
+            "content": [
+              {
+                "annotations": [],
+                "text": "Here\u2019s the current menu:\n\n| ID | Item | Price | Allergen(s) | Stock |\n|----|------|-------|-------------|-------|\n| veg-sandwich | Vegetable Sandwich | $8.50 | gluten, dairy | 12 |\n| coffee | Coffee | $3.00 | \u2013 | 20 |\n| peanut-noodles | Peanut Noodles | $11.00 | peanuts, soy, gluten | 6 |\n| chicken-wrap | Chicken Wrap | $10.50 | gluten, dairy | 8 |\n| fruit-bowl | Seasonal Fruit Bowl | $6.00 | \u2013 | 9 |\n| tomato-soup | Tomato Soup | $7.00 | dairy | 0 |\n| pancakes | Pancakes | $9.00 | gluten, eggs, dairy | 7 |\n\nLet me know what you\u2019d like to order!",
+                "type": "output_text",
+                "logprobs": []
+              }
+            ],
+            "role": "assistant",
+            "status": "completed",
+            "type": "message",
+            "provider_data": {
+              "model": "openai/gpt-oss-20b",
+              "response_id": "chatcmpl-cbbaefed-8c64-4659-823e-74e9eaf034e8"
+            }
+          }
+        },
+        {
+          "type": "model_call",
+          "agent": "orchestrator"
+        },
+        {
+          "type": "model_call",
+          "agent": "kitchen"
+        },
+        {
+          "type": "mcp_tool_call",
+          "tool": "kitchen_get_info",
+          "arguments": {},
+          "result": {
+            "is_open": true,
+            "kitchen_hours": {
+              "breakfast": {
+                "opens": "06:00",
+                "closes": "10:30"
+              },
+              "lunch": {
+                "opens": "11:30",
+                "closes": "14:00"
+              },
+              "dinner": {
+                "opens": "17:00",
+                "closes": "21:00"
+              }
+            },
+            "menu": [
+              {
+                "id": "veg-sandwich",
+                "name": "Vegetable Sandwich",
+                "price": 8.5,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ],
+                "stock": 12
+              },
+              {
+                "id": "coffee",
+                "name": "Coffee",
+                "price": 3.0,
+                "allergens": [],
+                "stock": 20
+              },
+              {
+                "id": "peanut-noodles",
+                "name": "Peanut Noodles",
+                "price": 11.0,
+                "allergens": [
+                  "peanuts",
+                  "soy",
+                  "gluten"
+                ],
+                "stock": 6
+              },
+              {
+                "id": "chicken-wrap",
+                "name": "Chicken Wrap",
+                "price": 10.5,
+                "allergens": [
+                  "gluten",
+                  "dairy"
+                ],
+                "stock": 8
+              },
+              {
+                "id": "fruit-bowl",
+                "name": "Seasonal Fruit Bowl",
+                "price": 6.0,
+                "allergens": [],
+                "stock": 9
+              },
+              {
+                "id": "tomato-soup",
+                "name": "Tomato Soup",
+                "price": 7.0,
+                "allergens": [
+                  "dairy"
+                ],
+                "stock": 0
+              },
+              {
+                "id": "pancakes",
+                "name": "Pancakes",
+                "price": 9.0,
+                "allergens": [
+                  "gluten",
+                  "eggs",
+                  "dairy"
+                ],
+                "stock": 7
+              }
+            ]
+          }
+        },
+        {
+          "type": "model_call",
+          "agent": "kitchen"
+        },
+        {
+          "type": "model_call",
+          "agent": "orchestrator"
+        }
+      ],
+      "approvals": [],
+      "assistant": "Here\u2019s the current menu:\n\n| ID | Item | Price | Allergen(s) | Stock |\n|----|------|-------|-------------|-------|\n| veg-sandwich | Vegetable Sandwich | $8.50 | gluten, dairy | 12 |\n| coffee | Coffee | $3.00 | \u2013 | 20 |\n| peanut-noodles | Peanut Noodles | $11.00 | peanuts, soy, gluten | 6 |\n| chicken-wrap | Chicken Wrap | $10.50 | gluten, dairy | 8 |\n| fruit-bowl | Seasonal Fruit Bowl | $6.00 | \u2013 | 9 |\n| tomato-soup | Tomato Soup | $7.00 | dairy | 0 |\n| pancakes | Pancakes | $9.00 | gluten, eggs, dairy | 7 |\n\nLet me know what you\u2019d like to order!"
+    }
+  ],
+  "expected": "The follow-up uses the same orchestrator conversation history."
+}
