@@ -1,4 +1,4 @@
-# Task 1: Hostel Concierge
+# Hostel Concierge
 
 A multi-agent concierge for the fictional Sunrise Hostel. A guest talks to one orchestrator agent, which delegates to a Booking specialist and a Kitchen specialist. Each specialist has its own tools, served over MCP. All data is mock data. The app supplies the guest's ID and room; the model cannot supply or change them, and the guest cannot override them by typing.
 
